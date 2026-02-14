@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meri Jaan 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe0ec, #ffc2d1);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 30px;
+  width: 90%;
+  max-width: 520px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  animation: fade 1s ease;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #444;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 28px;
+  margin: 12px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e63956;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+  opacity: 0.6;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart:before { top: -7px; left: 0; }
+.heart:after { left: -7px; top: 0; }
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(45deg); }
+  to { transform: translateY(-10vh) rotate(45deg); }
+}
+
+/* typewriter effect for quote */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: .15em solid #ff4d6d;
+  white-space: nowrap;
+  letter-spacing: .05em;
+  animation: typing 3s steps(40, end), blink .7s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="game">
+  <h1>🎀 Welcome, Princess 🎀</h1>
+  <p>You’ve unlocked a secret game made just for you, Meri Jaan 💖</p>
+  <button onclick="level1()">Start Game 🎮</button>
+</div>
+
+<script>
+function level1() {
+  game.innerHTML = `
+    <h1>Level 1 😌</h1>
+    <p>Quick question…</p>
+    <p><strong>Are you cute?</strong></p>
+    <button onclick="level2()">Obviously 🙄</button>
+  `;
+}
+
+function level2() {
+  game.innerHTML = `
+    <h1>Correct 😏</h1>
+    <p>Next level…</p>
+    <p>Are you mad at me right now?</p>
+    <button onclick="level3()">A little 😒</button>
+  `;
+}
+
+function level3() {
+  game.innerHTML = `
+    <h1>Hmm 🥺</h1>
+    <p>I kinda deserve that.</p>
+    <p>Before you judge me… can I explain?</p>
+    <button onclick="level4()">Fine 🙄</button>
+  `;
+}
+
+function level4() {
+  game.innerHTML = `
+    <h1>Real talk 💖</h1>
+    <p>
+      I messed up earlier.  
+      I assumed instead of trusting you.
+    </p>
+    <p>
+      You were helping your mom,  
+      and I should’ve supported you, not questioned you.
+    </p>
+    <button onclick="level5()">Continue…</button>
+  `;
+}
+
+function level5() {
+  // Typewriter quote
+  game.innerHTML = `
+    <h1>I’m sorry, Meri Jaan 🥺</h1>
+    <p class="typewriter">Tum sirf meri zindagi ka hissa nahi ho, tum meri zindagi ki wajah ho. ❤️</p>
+    <p>Can I try to be better for you?</p>
+    <button onclick="level6()">Maybe… 💕</button>
+  `;
+}
+
+function level6() {
+  game.innerHTML = `
+    <h1>Yay 😭❤️</h1>
+    <p>Okay one last level 😈</p>
+    <p><strong>Truth or Dare?</strong></p>
+    <button onclick="truth()">Truth 😇</button>
+    <button onclick="dare()">Dare 😈</button>
+  `;
+}
+
+function truth() {
+  alert("Truth: Do you know how important you are to me? ❤️");
+}
+
+function dare() {
+  alert("Dare: Send me one cute smile or voice note right now 😌💖");
+}
+
+// Floating hearts
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+setInterval(heart, 350);
+</script>
+
+</body>
+</html>
